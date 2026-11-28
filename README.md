@@ -1,5 +1,9 @@
 # FlashSale-Backend — High-Reliability Flash-Sale Payment Microservice
 
+## Rust payment outbox audit
+
+The [outbox audit CLI](tools/outbox-audit/README.md) reconciles persisted payment and refund event counts from a PostgreSQL snapshot. Six CLI integration tests and a PostgreSQL 15.19 smoke test cover valid snapshots and detection of a missing refund event.
+
 ## Local verification — 2026-11-28
 
 A local integration drill replayed a payment request with the same idempotency key after a service restart. The API returned the same transaction ID, and PostgreSQL contained one payment row and one outbox row for that creation. Reusing the key with a different amount returned HTTP 409. A separate local drill verified create, refund and replay on Docker Compose and kind.
