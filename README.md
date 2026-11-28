@@ -1,5 +1,19 @@
 # FlashSale-Backend — High-Reliability Flash-Sale Payment Microservice
 
+## Local verification — 2026-11-28
+
+A local integration drill replayed a payment request with the same idempotency key after a service restart. The API returned the same transaction ID, and PostgreSQL contained one payment row and one outbox row for that creation. Reusing the key with a different amount returned HTTP 409. A separate local drill verified create, refund and replay on Docker Compose and kind.
+
+Three localhost k6 runs against an image built from a temporary copy of `f91deba` with local build fixes produced the following results. The image was identified by `sha256:7109f0d01b64fb74ae6718cb6c12ef010ac974e11d539408581a1fcc9fe103d8`.
+
+| Run | All-request p95 | k6 request failures |
+|---|---:|---|
+| Cold run | 5.41 s | 1 of 89, HTTP 500 |
+| Repeat 1 | 292.75 ms | 0 of 98 |
+| Repeat 2 | 261.48 ms | 20 of 98, HTTP 429 rate limiting |
+
+The logs reported no HTTP 401s. The k6 script logged a 1,000 ms threshold. Applying the portfolio's separate 500 ms target, two of three runs were under target. The overall result remains `NOT_CONFIRMED_THRESHOLD`. In the rate-limited run the k6 expected-response subset had a p95 of 332.09 ms. These are local measurements for the tested image and workload.
+
 [![Java 17](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.org/projects/jdk/17/)
 [![Spring Boot 4.0.9](https://img.shields.io/badge/Spring_Boot-4.0.9-green.svg)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue.svg)](https://www.postgresql.org/)
