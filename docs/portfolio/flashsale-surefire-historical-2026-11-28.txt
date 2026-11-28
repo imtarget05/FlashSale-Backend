@@ -1,0 +1,16 @@
+Historical Surefire excerpts. Git SHA was not captured in these reports.
+
+-------------------------------------------------------------------------------
+Test set: com.flashsale.payment.integration.PaymentSchemaMigrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.78 s -- in com.flashsale.payment.integration.PaymentSchemaMigrationTest
+-------------------------------------------------------------------------------
+Test set: com.flashsale.payment.integration.PaymentServiceIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 51.84 s -- in com.flashsale.payment.integration.PaymentServiceIntegrationTest
+  <testcase name="createsLatestSchemaFromAnEmptyDatabaseSchema" classname="com.flashsale.payment.integration.PaymentSchemaMigrationTest" time="4.856">
+17:12:48.620 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "migration_42a2bb1bf3a5477490852f21599eac81" to version "3 - optimize outbox poll index"
+  <testcase name="migratesExistingSchemaThatPredatesCustomerEmail" classname="com.flashsale.payment.integration.PaymentSchemaMigrationTest" time="1.614">
+17:12:50.292 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "migration_512a87d7ce80416ea34cd26db74e6cd7" to version "3 - optimize outbox poll index"
+2026-11-28T15:46:52.102+07:00  INFO 22898 --- [payment-service] [           main] tc.rabbitmq:3-management-alpine          : Container rabbitmq:3-management-alpine started in PT27.075478S
+  <testcase name="duplicateOrderEvent_persistsAndPublishesOnlyOnce" classname="com.flashsale.payment.integration.PaymentServiceIntegrationTest" time="1.634">
